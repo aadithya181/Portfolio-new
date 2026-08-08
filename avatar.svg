@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Background Yellow Gradient -->
+    <radialGradient id="yellowBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="60%" stop-color="#FFC107"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </radialGradient>
+
+    <!-- 3D Lighting Gradients for Face & Skin -->
+    <radialGradient id="skin3d" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFE0D0"/>
+      <stop offset="50%" stop-color="#F5B998"/>
+      <stop offset="85%" stop-color="#E59972"/>
+      <stop offset="100%" stop-color="#C57650"/>
+    </radialGradient>
+
+    <!-- Hair 3D Gradient -->
+    <linearGradient id="hair3d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D2B1F"/>
+      <stop offset="50%" stop-color="#211510"/>
+      <stop offset="100%" stop-color="#0E0806"/>
+    </linearGradient>
+
+    <!-- Shirt 3D Gradient -->
+    <linearGradient id="shirt3d" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#3730A3"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <!-- Drop Shadow Filters for 3D Depth -->
+    <filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+    <filter id="headShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="15" flood-color="#FFD54F" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Ring Glow -->
+  <circle cx="200" cy="200" r="185" fill="url(#yellowBg)" filter="url(#glow)"/>
+
+  <!-- Main Yellow Circle Container -->
+  <g clip-path="url(#avatarClip)">
+    <clipPath id="avatarClip">
+      <circle cx="200" cy="200" r="180"/>
+    </clipPath>
+
+    <!-- Yellow Background -->
+    <circle cx="200" cy="200" r="180" fill="url(#yellowBg)"/>
+
+    <!-- Subtle Tech Code Lines Floating in Yellow BG -->
+    <text x="30" y="80" fill="#FFB300" font-family="monospace" font-size="14" opacity="0.6">&lt;dev&gt;</text>
+    <text x="310" y="120" fill="#FFB300" font-family="monospace" font-size="14" opacity="0.6">{code}</text>
+    <text x="50" y="320" fill="#FFB300" font-family="monospace" font-size="14" opacity="0.6">JS/React</text>
+    <text x="290" y="300" fill="#FFB300" font-family="monospace" font-size="14" opacity="0.6">&lt;/dev&gt;</text>
+
+    <!-- Body & Hoodie/Shirt (3D Form) -->
+    <path d="M 80 400 C 80 290, 120 250, 200 250 C 280 250, 320 290, 320 400 Z" fill="url(#shirt3d)" filter="url(#shadow3d)"/>
+    <path d="M 175 250 L 200 340 L 225 250" fill="#E2E8F0" opacity="0.9"/>
+    <polygon points="195,250 205,250 208,310 200,320 192,310" fill="#312E81"/>
+
+    <!-- Neck -->
+    <path d="M 165 200 L 235 200 L 225 260 L 175 260 Z" fill="#D58A65"/>
+
+    <!-- Ears -->
+    <ellipse cx="125" cy="180" rx="14" ry="20" fill="#E59972"/>
+    <ellipse cx="275" cy="180" rx="14" ry="20" fill="#E59972"/>
+
+    <!-- Head Base (3D Sphere Shade) -->
+    <ellipse cx="200" cy="175" rx="72" ry="82" fill="url(#skin3d)" filter="url(#headShadow)"/>
+
+    <!-- 3D Hair (Modern Combover Texture) -->
+    <path d="M 125 150 C 110 70, 290 70, 275 150 C 265 110, 230 80, 200 80 C 170 80, 135 110, 125 150 Z" fill="url(#hair3d)"/>
+    <path d="M 140 100 Q 200 60, 265 90 C 235 75, 185 70, 140 100 Z" fill="#543A2B" opacity="0.6"/>
+
+    <!-- Eyebrows -->
+    <path d="M 145 145 Q 165 135, 182 143" stroke="#211510" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M 218 143 Q 235 135, 255 145" stroke="#211510" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+    <!-- Eyes (Expressive 3D Eyes) -->
+    <ellipse cx="163" cy="158" rx="10" ry="11" fill="#FFFFFF"/>
+    <ellipse cx="237" cy="158" rx="10" ry="11" fill="#FFFFFF"/>
+    <circle cx="163" cy="158" r="6" fill="#1A0D00"/>
+    <circle cx="237" cy="158" r="6" fill="#1A0D00"/>
+    <circle cx="165" cy="155" r="2.5" fill="#FFFFFF"/>
+    <circle cx="239" cy="155" r="2.5" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M 195 162 Q 202 182, 192 185" stroke="#C57650" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Full Beard & Mustache (Matching User Photo) -->
+    <path d="M 128 175 Q 200 245, 272 175 Q 260 235, 200 235 Q 140 235, 128 175 Z" fill="url(#hair3d)"/>
+    <path d="M 160 188 Q 200 200, 240 188 Q 200 178, 160 188 Z" fill="url(#hair3d)"/>
+
+    <!-- Smiling Mouth -->
+    <path d="M 170 198 Q 200 216, 230 198" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Waving Arm & Hand (Interactive Motion Effect) -->
+    <g class="waving-arm">
+      <path d="M 270 270 Q 320 200, 305 160" stroke="url(#shirt3d)" stroke-width="36" stroke-linecap="round" fill="none"/>
+      <circle cx="305" cy="150" r="18" fill="#F5B998"/>
+      <!-- Fingers -->
+      <line x1="295" y1="140" x2="290" y2="118" stroke="#F5B998" stroke-width="6" stroke-linecap="round"/>
+      <line x1="304" y1="136" x2="302" y2="112" stroke="#F5B998" stroke-width="6" stroke-linecap="round"/>
+      <line x1="313" y1="138" x2="315" y2="115" stroke="#F5B998" stroke-width="6" stroke-linecap="round"/>
+      <line x1="320" y1="144" x2="326" y2="124" stroke="#F5B998" stroke-width="5" stroke-linecap="round"/>
+      <line x1="288" y1="150" x2="276" y2="140" stroke="#F5B998" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
