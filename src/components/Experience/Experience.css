@@ -1,0 +1,272 @@
+/* ── Career Journey Roadmap Path Styles ── */
+.experience-roadmap-section {
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.roadmap-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-2);
+  max-width: 620px;
+  margin: 0.5rem auto 3rem auto;
+  line-height: 1.6;
+}
+
+/* Roadmap Track Container */
+.roadmap-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Central Glowing Road Track Line */
+.roadmap-track-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(27, 94, 247, 0.15) 0%, rgba(99, 102, 241, 0.5) 50%, rgba(245, 158, 11, 0.5) 100%);
+  border-radius: 9999px;
+}
+
+/* Moving Light Pulse Down the Track */
+.roadmap-pulse-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(180deg, transparent 0%, #1B5EF7 50%, #F59E0B 100%);
+  box-shadow: 0 0 15px #1B5EF7;
+  border-radius: 9999px;
+  animation: road-pulse-travel 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes road-pulse-travel {
+  0%   { top: 0%; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { top: 90%; opacity: 0; }
+}
+
+/* Steps Layout */
+.roadmap-steps-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.roadmap-step-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.roadmap-step-row.left-step {
+  justify-content: flex-start;
+
+}
+
+.roadmap-step-row.right-step {
+  justify-content: flex-end;
+}
+
+/* Central Node Marker */
+.roadmap-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #1B5EF7;
+  box-shadow: 0 0 20px rgba(27, 94, 247, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: transform 300ms var(--ease-spring), box-shadow 300ms ease;
+}
+
+.roadmap-step-row:hover .roadmap-node {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+  border-color: #F59E0B;
+}
+
+.node-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.node-number {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #1B5EF7;
+}
+
+/* Road Cards */
+.roadmap-card {
+  width: 44%;
+  padding: 1.85rem;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: transform 300ms var(--ease-spring), box-shadow 300ms ease;
+}
+
+.roadmap-step-row:hover .roadmap-card {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(27, 94, 247, 0.16);
+}
+
+.road-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.road-stage-tag {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: rgba(27, 94, 247, 0.08);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(27, 94, 247, 0.2);
+}
+
+.road-period-pill {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.road-role {
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--text-1);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.road-company-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.company-name {
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.meta-dot { color: var(--text-3); }
+
+.location-name { color: var(--text-2); }
+
+.type-badge {
+  font-weight: 700;
+  color: #7C3AED;
+  background: rgba(124, 58, 237, 0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.76rem;
+}
+
+.road-desc {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* Highlights List */
+.road-highlights {
+  background: rgba(248, 250, 252, 0.9);
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.highlights-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+}
+
+.highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.highlights-list li {
+  font-size: 0.84rem;
+  color: var(--text-2);
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.check-bullet {
+  color: var(--primary);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* ── Mobile Breakpoints ── */
+@media (max-width: 900px) {
+  .roadmap-track-line { left: 22px; transform: none; }
+  .roadmap-node { left: 22px; transform: translate(-50%, 0); top: 0; width: 46px; height: 46px; }
+  .node-icon { font-size: 0.95rem; }
+  .node-number { font-size: 0.6rem; }
+  .roadmap-step-row:hover .roadmap-node { transform: translate(-50%, 0) scale(1.08); }
+  .roadmap-card { width: calc(100% - 52px); margin-left: 52px; padding: 1.25rem; }
+  .roadmap-step-row.left-step,
+  .roadmap-step-row.right-step { justify-content: flex-start; }
+  .road-card-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+}
+
+@media (max-width: 480px) {
+  .roadmap-card { padding: 1rem; }
+  .road-role { font-size: 1.1rem; }
+  .road-company-meta { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+  .meta-dot { display: none; }
+}

@@ -1,0 +1,85 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources 4 0 R /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Font << /F1 5 0 R /F2 6 0 R >> >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+7 0 obj
+<< /Length 2895 >>
+stream
+BT
+/F1 22 Tf 36 750 Td (AADITHYA R) Tj
+/F2 11 Tf 0 -18 Td (Web Application Developer  |  Chennai, India) Tj
+/F2 9 Tf 0 -14 Td (Email: aadithya.dev@example.com  |  LinkedIn: linkedin.com/in/aadithyar  |  GitHub: github.com/aadithyar) Tj
+
+0 -25 Td (------------------------------------------------------------------------------------------------------------------------------------------------) Tj
+
+/F1 12 Tf 0 -18 Td (PROFESSIONAL SUMMARY) Tj
+/F2 9.5 Tf 0 -14 Td (Web Application Developer with 2+ years of experience building business applications, workflow) Tj
+0 -12 Td (automations, API integrations, and modern web user interfaces. Specialized in Zoho Creator, Deluge) Tj
+0 -12 Td (scripting, React, JavaScript, HTML5, CSS3, and REST APIs.) Tj
+
+/F1 12 Tf 0 -22 Td (WORK EXPERIENCE) Tj
+/F1 10.5 Tf 0 -14 Td (Web Application Developer  --  Team Everest) Tj
+/F2 9 Tf 0 -12 Td (2+ Years  |  India) Tj
+/F2 9.5 Tf 0 -14 Td (- Develop and maintain business applications tailored to operational workflows.) Tj
+0 -13 Td (- Build custom business logic and backend automations using Deluge scripting & Zoho Creator.) Tj
+0 -13 Td (- Create dynamic, responsive frontend UI components using JavaScript, React, HTML5, and CSS3.) Tj
+0 -13 Td (- Integrate third-party APIs (Airtable, WhatsApp Turn.io, Razorpay, Calendar) for data sync.) Tj
+0 -13 Td (- Engineered secure OTP validation workflows for volunteer attendance verification.) Tj
+0 -13 Td (- Built enterprise Corporate Booking Task Inbox with multi-stage approval workflows.) Tj
+
+/F1 12 Tf 0 -22 Td (FEATURED PROJECTS) Tj
+/F1 10 Tf 0 -14 Td (1. Volunteer Management System) Tj
+/F2 9 Tf 0 -12 Td (   OTP identity verification, volunteer-student mapping engine, mobile check-in forms.) Tj
+/F1 10 Tf 0 -14 Td (2. Student Management System) Tj
+/F2 9 Tf 0 -12 Td (   Student onboarding, cohort progression tracking, live attendance & coordinator dashboards.) Tj
+/F1 10 Tf 0 -14 Td (3. Corporate Booking System) Tj
+/F2 9 Tf 0 -12 Td (   Enterprise Task Inbox experience, staff delegation queues, approval workflows.) Tj
+/F1 10 Tf 0 -14 Td (4. Third Party & Integration Hub) Tj
+/F2 9 Tf 0 -12 Td (   Bi-directional Airtable sync, WhatsApp automated messaging, Razorpay IFSC validation.) Tj
+
+/F1 12 Tf 0 -22 Td (TECHNICAL SKILLS) Tj
+/F2 9.5 Tf 0 -14 Td (- Applications: Zoho Creator, Deluge Scripting, Workflow Automation, Form & Report Dev) Tj
+0 -13 Td (- Frontend: React, JavaScript, HTML5, CSS3, Responsive Web Design) Tj
+0 -13 Td (- Integrations: REST APIs, Airtable API, Webhooks, JSON, WhatsApp API) Tj
+0 -13 Td (- Tools: Git, GitHub, VS Code, Postman, Figma) Tj
+
+/F1 12 Tf 0 -22 Td (EDUCATION) Tj
+/F1 10 Tf 0 -14 Td (Master of Computer Applications (MCA)) Tj
+/F2 9 Tf 0 -12 Td (University of Madras, Chennai) Tj
+/F1 10 Tf 0 -14 Td (Bachelor of Computer Applications (BCA)) Tj
+/F2 9 Tf 0 -12 Td (Guru Nanak College, University of Madras (2020 - 2023)) Tj
+
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000225 00000 n 
+0000000278 00000 n 
+0000000353 00000 n 
+0000000423 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3376
+%%EOF

@@ -1,0 +1,331 @@
+/* ── Enhanced Contact Section Styles ── */
+.enhanced-contact-section {
+  position: relative;
+  padding: 4.5rem 0;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
+
+/* Left Info Card */
+.contact-info-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  padding: 1.85rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.response-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #166534;
+  background: #DCFCE7;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1.15rem;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+}
+
+.ci-heading {
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #0F172A;
+  margin-bottom: 1rem;
+}
+
+.availability-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ci-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.ci-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563EB;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Contact Links */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.clink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  text-decoration: none;
+  color: #0F172A;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 250ms var(--ease-spring), box-shadow 250ms ease, border-color 250ms ease;
+  position: relative;
+}
+
+.clink:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+.clink-icon {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.clink-text-wrap {
+  flex: 1;
+}
+
+.clink-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clink-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.clink-arrow {
+  font-size: 1.1rem;
+  color: #2563EB;
+  font-weight: 800;
+  transition: transform 200ms ease;
+}
+
+.clink:hover .clink-arrow {
+  transform: translateX(4px);
+}
+
+/* Copy Email Button */
+.copy-email-btn {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: #EFF6FF;
+  color: #2563EB;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.copy-email-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.copy-email-btn.copied {
+  background: #22C55E;
+  color: #FFFFFF;
+  border-color: #22C55E;
+}
+
+/* ── Form Card ── */
+.contact-form-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.topic-chips-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.topic-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: #F8FAFC;
+  color: #334155;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.topic-chip:hover {
+  background: #EFF6FF;
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #2563EB;
+}
+
+.topic-chip.active {
+  background: linear-gradient(135deg, #1B5EF7 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border-color: #1B5EF7;
+  box-shadow: 0 4px 12px rgba(27, 94, 247, 0.25);
+}
+
+.form-status {
+  padding: 0.85rem 1.15rem;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.form-status.success {
+  background: #F0FDF4;
+  color: #15803D;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.form-status.error {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.enhanced-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.f-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.f-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.req { color: #EF4444; }
+
+.f-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #F8FAFC;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: #0F172A;
+  outline: none;
+  transition: all 200ms ease;
+}
+
+.f-input:focus {
+  background: #FFFFFF;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.f-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.enhanced-submit-btn {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #1B5EF7 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(27, 94, 247, 0.32);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  margin-top: 0.5rem;
+}
+
+.enhanced-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(27, 94, 247, 0.45);
+}
+
+.btn-busy-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.spinner-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #FFFFFF;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+}

@@ -1,0 +1,68 @@
+/* ── Capabilities Section ── */
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--s-4);
+}
+
+.cap-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  transition: all var(--ease-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.cap-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-card-top);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--ease-normal);
+}
+
+.cap-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.cap-card:hover::before { transform: scaleX(1); }
+
+.cap-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: var(--s-4);
+  transition: all var(--ease-fast);
+}
+
+.cap-card:hover .cap-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.cap-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.01em;
+}
+
+.cap-desc {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  line-height: 1.6;
+}

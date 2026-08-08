@@ -1,0 +1,42 @@
+/* ── Resume CTA ── */
+.resume-cta-wrap {
+  background: var(--grad-subtle);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--r-2xl);
+  padding: var(--s-10) var(--s-12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.resume-cta-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-card-top);
+}
+
+.resume-cta-heading {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--text-1);
+  margin-bottom: var(--s-2);
+}
+
+.resume-cta-desc {
+  font-size: 0.95rem;
+  color: var(--text-3);
+  max-width: 440px;
+}
+
+@media (max-width: 640px) {
+  .resume-cta-wrap {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--s-8) var(--s-5);
+  }
+}
