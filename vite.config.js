@@ -36,6 +36,7 @@ const serveBrainAssetsPlugin = () => ({
 });
 
 export default defineConfig({
+  base: '/Portfolio-new/',
   plugins: [react(), serveBrainAssetsPlugin()],
   server: {
     port: 3000,
