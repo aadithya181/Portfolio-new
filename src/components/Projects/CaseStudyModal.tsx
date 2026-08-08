@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import { ProjectItem } from '../../types/portfolio';
 import { ProjectDemoVisual } from './ProjectDemoVisual';
 import './CaseStudyModal.css';
@@ -17,7 +18,7 @@ export const CaseStudyModal: React.FC<Props> = ({ project, onClose }) => {
   if (!project) return null;
   const { caseStudy } = project;
 
-  return (
+  const modalContent = (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-panel" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
@@ -25,7 +26,7 @@ export const CaseStudyModal: React.FC<Props> = ({ project, onClose }) => {
             <div className="modal-cat">{project.category}</div>
             <h2 className="modal-title">{project.name}</h2>
           </div>
-          <button className="modal-close-btn" onClick={onClose}>✕</button>
+          <button className="modal-close-btn" onClick={onClose} aria-label="Close Case Study">✕</button>
         </div>
 
         <div className="modal-body">
@@ -86,4 +87,6 @@ export const CaseStudyModal: React.FC<Props> = ({ project, onClose }) => {
       </div>
     </div>
   );
+
+  return ReactDOM.createPortal(modalContent, document.body);
 };

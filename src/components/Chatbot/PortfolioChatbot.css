@@ -315,7 +315,7 @@
   transform: scale(1.08);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .chatbot-wrapper {
     bottom: 16px;
     right: 16px;
@@ -325,10 +325,19 @@
     height: 52px;
   }
   .chatbot-window {
-    width: calc(100vw - 32px);
-    right: 0;
-    bottom: 66px;
-    height: calc(100vh - 100px);
+    position: fixed;
+    bottom: 76px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    height: 420px;
+    max-height: 58vh;
     border-radius: 20px;
+    box-shadow: 0 16px 45px rgba(15, 23, 42, 0.3);
+    z-index: 9999;
+  }
+  .chat-input {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
   }
 }
