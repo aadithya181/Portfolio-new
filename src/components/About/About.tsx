@@ -61,7 +61,7 @@ export const About: React.FC = () => {
           <div className="about-photo-col reveal reveal-left delay-1">
             <div className="about-photo-card">
               <img
-                src="/my-portrait.png"
+                src={`${import.meta.env.BASE_URL}my-portrait.png`}
                 alt="Aadithya R Portrait"
                 className="portrait-img"
               />

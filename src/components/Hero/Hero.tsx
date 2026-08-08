@@ -138,7 +138,7 @@ export const Hero: React.FC = () => {
               >
                 <div className="avatar-transparent-container">
                   <TransparentAvatar
-                    src="/second-avatar.png"
+                    src={`${import.meta.env.BASE_URL}second-avatar.png`}
                     alt="Aadithya R 3D Half-Body Avatar"
                     className="avatar-standalone-img avatar-wave-handshake"
                     cropPercent={0.52}
