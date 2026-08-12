@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 450" width="100%" height="100%">
+  <defs>
+    <!-- 3D Gradients for Skin -->
+    <radialGradient id="skin3dTrans" cx="45%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFE0D0"/>
+      <stop offset="50%" stop-color="#F5B998"/>
+      <stop offset="85%" stop-color="#E59972"/>
+      <stop offset="100%" stop-color="#C57650"/>
+    </radialGradient>
+
+    <!-- Hair 3D Gradient -->
+    <linearGradient id="hair3dTrans" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D2B1F"/>
+      <stop offset="50%" stop-color="#211510"/>
+      <stop offset="100%" stop-color="#0E0806"/>
+    </linearGradient>
+
+    <!-- Shirt 3D Gradient -->
+    <linearGradient id="shirt3dTrans" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#3730A3"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+
+    <!-- Drop Shadows for 3D Character -->
+    <filter id="charShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0B1D3A" flood-opacity="0.22"/>
+    </filter>
+    <filter id="headShadowTrans" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- PURE TRANSPARENT BACKGROUND - NO COIN, NO CIRCLE, NO WHITE BOX -->
+
+  <g filter="url(#charShadow)">
+    <!-- Body & Hoodie/Shirt -->
+    <path d="M 80 450 C 80 320, 120 280, 200 280 C 280 280, 320 320, 320 450 Z" fill="url(#shirt3dTrans)"/>
+    <path d="M 175 280 L 200 370 L 225 280" fill="#E2E8F0" opacity="0.95"/>
+    <polygon points="195,280 205,280 208,340 200,350 192,340" fill="#312E81"/>
+
+    <!-- Neck -->
+    <path d="M 165 230 L 235 230 L 225 290 L 175 290 Z" fill="#D58A65"/>
+
+    <!-- Ears -->
+    <ellipse cx="125" cy="210" rx="14" ry="20" fill="#E59972"/>
+    <ellipse cx="275" cy="210" rx="14" ry="20" fill="#E59972"/>
+
+    <!-- Head Base -->
+    <ellipse cx="200" cy="205" rx="72" ry="82" fill="url(#skin3dTrans)" filter="url(#headShadowTrans)"/>
+
+    <!-- 3D Hair (Modern Combover Texture matching user photo) -->
+    <path d="M 125 180 C 110 100, 290 100, 275 180 C 265 140, 230 110, 200 110 C 170 110, 135 140, 125 180 Z" fill="url(#hair3dTrans)"/>
+    <path d="M 140 130 Q 200 90, 265 120 C 235 105, 185 100, 140 130 Z" fill="#543A2B" opacity="0.6"/>
+
+    <!-- Glasses -->
+    <rect x="140" y="172" width="46" height="34" rx="8" fill="none" stroke="#211510" stroke-width="5"/>
+    <rect x="214" y="172" width="46" height="34" rx="8" fill="none" stroke="#211510" stroke-width="5"/>
+    <line x1="186" y1="188" x2="214" y2="188" stroke="#211510" stroke-width="4"/>
+
+    <!-- Eyebrows -->
+    <path d="M 142 165 Q 162 155, 180 163" stroke="#211510" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M 220 163 Q 238 155, 258 165" stroke="#211510" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+    <!-- Expressive 3D Eyes -->
+    <ellipse cx="163" cy="188" rx="8" ry="9" fill="#FFFFFF"/>
+    <ellipse cx="237" cy="188" rx="8" ry="9" fill="#FFFFFF"/>
+    <circle cx="163" cy="188" r="5" fill="#1A0D00"/>
+    <circle cx="237" cy="188" r="5" fill="#1A0D00"/>
+    <circle cx="165" cy="185" r="2" fill="#FFFFFF"/>
+    <circle cx="239" cy="185" r="2" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M 195 192 Q 202 212, 192 215" stroke="#C57650" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Beard & Mustache (Matching User Photo) -->
+    <path d="M 128 205 Q 200 275, 272 205 Q 260 265, 200 265 Q 140 265, 128 205 Z" fill="url(#hair3dTrans)"/>
+    <path d="M 160 218 Q 200 230, 240 218 Q 200 208, 160 218 Z" fill="url(#hair3dTrans)"/>
+
+    <!-- Smiling Mouth -->
+    <path d="M 170 228 Q 200 246, 230 228" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    
+  </g>
+</svg>

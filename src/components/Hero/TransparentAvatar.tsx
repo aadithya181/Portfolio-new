@@ -11,11 +11,16 @@ export const TransparentAvatar: React.FC<TransparentAvatarProps> = ({
   src,
   alt,
   className = '',
-  cropPercent = 0.65,
+  cropPercent = 0.48,
 }) => {
   const [transparentSrc, setTransparentSrc] = useState<string>('');
 
   useEffect(() => {
+    if (src.endsWith('.svg') || src.includes('.svg')) {
+      setTransparentSrc(src);
+      return;
+    }
+
     const img = new Image();
     img.src = src;
 
@@ -82,6 +87,30 @@ export const TransparentAvatar: React.FC<TransparentAvatarProps> = ({
               visited[n] = 1;
               queue.push(n);
             }
+          }
+        }
+      }
+
+      // Remove raised right hand on the left (x < 27% W)
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < Math.floor(W * 0.27); x++) {
+          const idx = (y * W + x) * 4;
+          data[idx + 3] = 0;
+        }
+      }
+
+      // Mirror right shoulder onto left side for symmetrical hoodie shoulders
+      for (let y = Math.floor(H * 0.30); y < H; y++) {
+        for (let x = 0; x < Math.floor(W * 0.27); x++) {
+          const mirrorX = W - 1 - x;
+          const srcIdx = (y * W + mirrorX) * 4;
+          const dstIdx = (y * W + x) * 4;
+
+          if (data[srcIdx + 3] > 0) {
+            data[dstIdx] = data[srcIdx];
+            data[dstIdx + 1] = data[srcIdx + 1];
+            data[dstIdx + 2] = data[srcIdx + 2];
+            data[dstIdx + 3] = data[srcIdx + 3];
           }
         }
       }

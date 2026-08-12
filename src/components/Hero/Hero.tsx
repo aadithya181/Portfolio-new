@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { personalInfo } from '../../data/portfolioData';
-import { TransparentAvatar } from './TransparentAvatar';
+import { RotatingAvatarCard } from './RotatingAvatarCard';
 import './Hero.css';
 
 const TYPED_ROLES = [
@@ -36,24 +36,7 @@ export const Hero: React.FC = () => {
     return () => clearTimeout(timeout);
   }, [charIdx, deleting, wordIdx]);
 
-  // 3D Parallax Mouse Tilt for Avatar
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -12;
-    const rotateY = ((x - centerX) / centerX) * 12;
-
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-  };
+  const currentAvatarSrc = `${import.meta.env.BASE_URL}second-avatar.png`;
 
   return (
     <section id="home" className="hero-section">
@@ -113,39 +96,13 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* ── Right Animated Avatar Container with Background FX ── */}
+          {/* ── Right Column: Rotating Circular Avatar Card ── */}
           <div className="hero-avatar-col">
-            <div className="hero-avatar-bg-fx">
-              {/* Glowing Aura Spotlights */}
-              <div className="hero-bg-glow-aura aura-indigo" />
-              <div className="hero-bg-glow-aura aura-gold" />
-
-              {/* Rotating Concentric Orbit Rings */}
-              <div className="hero-orbit-ring ring-outer" />
-              <div className="hero-orbit-ring ring-inner" />
-
-              {/* Floating Sparkle Particles */}
-              <span className="float-particle p1">⚡</span>
-              <span className="float-particle p2">&lt;/&gt;</span>
-              <span className="float-particle p3">⚛️</span>
-              <span className="float-particle p4">✨</span>
-
-              {/* Avatar Image */}
-              <div
-                className="avatar-standalone-wrap"
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-              >
-                <div className="avatar-transparent-container">
-                  <TransparentAvatar
-                    src={`${import.meta.env.BASE_URL}second-avatar.png`}
-                    alt="Aadithya R 3D Half-Body Avatar"
-                    className="avatar-standalone-img avatar-wave-handshake"
-                    cropPercent={0.52}
-                  />
-                </div>
-              </div>
-            </div>
+            <RotatingAvatarCard
+              avatarSrc={currentAvatarSrc}
+              name="Aadithya R"
+              role="Web Developer"
+            />
           </div>
         </div>
       </div>
