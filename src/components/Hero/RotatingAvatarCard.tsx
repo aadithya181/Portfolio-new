@@ -14,7 +14,7 @@ export const RotatingAvatarCard: React.FC<RotatingAvatarCardProps> = ({
   avatarSrc,
   name = 'Aadithya R',
   role = 'Web Developer',
-  useTransparent = true,
+  useTransparent = false,
   showFloatingBadges = false,
 }) => {
   const defaultAvatar = `${import.meta.env.BASE_URL}avatar_transparent.svg`;
@@ -51,6 +51,13 @@ export const RotatingAvatarCard: React.FC<RotatingAvatarCardProps> = ({
         <div className="dot-grid grid-top-left">
           {Array.from({ length: 24 }).map((_, i) => (
             <span key={`tl-${i}`} className="grid-dot" />
+          ))}
+        </div>
+
+        {/* Bottom-Left Corner Dot Grid */}
+        <div className="dot-grid grid-bottom-left">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span key={`bl-${i}`} className="grid-dot" />
           ))}
         </div>
 
