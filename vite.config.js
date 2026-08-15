@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 
 export default defineConfig({
-  base: '/Portfolio-new/',
+  base: './',
   plugins: [react()],
   server: {
     port: 3000,
