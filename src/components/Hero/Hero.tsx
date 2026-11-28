@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Briefcase, Layers, Code2, Users, Mail } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 import { RotatingAvatarCard } from './RotatingAvatarCard';
@@ -56,7 +57,12 @@ export const Hero: React.FC = () => {
       <div className="container hero-container">
         <div className="hero-grid">
           {/* ── Left Content ── */}
-          <div className="hero-text-col">
+          <motion.div
+            className="hero-text-col"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="hero-welcome-pill">
               <span aria-hidden="true">👋</span> Welcome to my Portfolio
             </div>
@@ -78,23 +84,27 @@ export const Hero: React.FC = () => {
 
             {/* About Me & Resume Buttons */}
             <div className="hero-btn-wrap">
-              <a
+              <motion.a
                 href="#about"
                 className="btn-purple-pill"
+                whileHover={{ y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={e => {
                   e.preventDefault();
                   document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
                 About Me →
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href={personalInfo.resumeUrl}
                 download
                 className="btn-white-pill"
+                whileHover={{ y: -3, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 Resume ↓
-              </a>
+              </motion.a>
             </div>
 
             {/* Social Icons Row */}
@@ -123,20 +133,30 @@ export const Hero: React.FC = () => {
                 <Mail size={17} strokeWidth={2.2} />
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* ── Right Column: Avatar + Orbiting Tech Badges ── */}
-          <div className="hero-avatar-col">
+          {/* ── Right Column: Avatar + Glowing Ring ── */}
+          <motion.div
+            className="hero-avatar-col"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
             <RotatingAvatarCard
               avatarSrc={currentAvatarSrc}
               name="Aadithya R"
               role="Web Developer"
             />
-          </div>
+          </motion.div>
         </div>
 
         {/* ── Bottom Stats Row (4 Glass Cards) ── */}
-        <div className="hero-stats-grid">
+        <motion.div
+          className="hero-stats-grid"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
           {HERO_STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (
@@ -151,7 +171,7 @@ export const Hero: React.FC = () => {
               </div>
             );
           })}
-        </div>
+        </motion.div>
 
       </div>
     </section>

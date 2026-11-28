@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import './Skills.css';
 
 type SkillCategoryFilter = 'All' | 'Development' | 'Low-code' | 'Tools' | 'Integrations';
@@ -150,11 +151,19 @@ export const Skills: React.FC = () => {
 
         {/* Tech Tile Grid */}
         <div className="skills-tile-grid">
-          {visibleTiles.map(tile => (
-            <div key={tile.name} className="skill-tile-card">
+          {visibleTiles.map((tile, idx) => (
+            <motion.div
+              key={tile.name}
+              className="skill-tile-card"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              whileHover={{ y: -5, scale: 1.03 }}
+            >
               <div className="skill-tile-icon">{tile.glyph}</div>
               <span className="skill-tile-name">{tile.name}</span>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

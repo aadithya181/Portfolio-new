@@ -87,6 +87,11 @@
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: transform 320ms ease;
+}
+
+.project-card-showcase:hover .p-demo-frame {
+  transform: scale(1.03);
 }
 
 /* Tech List */
@@ -117,7 +122,18 @@
   font-size: 0.78rem;
   font-weight: 800;
   color: #2563EB;
-  transition: transform 200ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.p-cta-arrow {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+.project-card-showcase:hover .p-cta-arrow {
+  transform: translateX(4px);
 }
 
 .project-card-showcase:hover .p-cta-text {

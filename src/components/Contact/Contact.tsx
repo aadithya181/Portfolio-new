@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Send, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 import { submitToSupabase } from '../../lib/supabase';
 import './Contact.css';
@@ -214,13 +216,30 @@ export const Contact: React.FC = () => {
                 />
               </div>
 
-              <button type="submit" className="enhanced-submit-btn" disabled={busy}>
+              <motion.button
+                type="submit"
+                className="enhanced-submit-btn"
+                disabled={busy}
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+              >
                 {busy ? (
                   <span className="btn-busy-flex"><span className="spinner-dot" /> Sending to Aadithya...</span>
+                ) : status.type === 'success' ? (
+                  <span className="btn-busy-flex"><CheckCircle2 size={17} /> Sent Successfully!</span>
                 ) : (
-                  <span>Send Message 🚀</span>
+                  <span className="btn-busy-flex">
+                    Send Message
+                    <motion.span
+                      className="plane-float"
+                      animate={{ x: [0, 3, 0], y: [0, -2, 0] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      <Send size={16} strokeWidth={2.2} />
+                    </motion.span>
+                  </span>
                 )}
-              </button>
+              </motion.button>
             </form>
           </div>
         </div>

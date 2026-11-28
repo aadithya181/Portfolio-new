@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Calendar } from 'lucide-react';
 import { educationData } from '../../data/portfolioData';
 import './Education.css';
@@ -6,19 +7,37 @@ import './Education.css';
 export const Education: React.FC = () => (
   <section id="education" className="section section-alt education-section">
     <div className="container">
-      <div className="reveal text-center edu-header">
+      <motion.div
+        className="text-center edu-header"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5 }}
+      >
         <span className="s-label">Education</span>
         <h2 className="s-title">Education &amp; Qualifications</h2>
         <p className="edu-sub">My academic background and qualifications.</p>
-      </div>
+      </motion.div>
 
       <div className="education-grid">
         {educationData.map((edu, idx) => (
-          <div key={idx} className={`edu-card reveal delay-${idx + 1}`}>
+          <motion.div
+            key={idx}
+            className="edu-card"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: idx * 0.12 }}
+            whileHover={{ y: -5 }}
+          >
             <div className="edu-card-top">
-              <div className="edu-icon-wrap">
+              <motion.div
+                className="edu-icon-wrap"
+                whileHover={{ rotate: -8, scale: 1.08 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+              >
                 <GraduationCap size={22} strokeWidth={2.1} />
-              </div>
+              </motion.div>
               <span className="edu-level-pill">
                 {idx === 0 ? 'Postgraduate' : 'Undergraduate'}
               </span>
@@ -39,7 +58,7 @@ export const Education: React.FC = () => (
               </div>
               <p className="edu-note">{edu.note}</p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

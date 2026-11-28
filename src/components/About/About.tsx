@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Briefcase, Layers, Code2, Users, MapPin, Mail, Building2 } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 import './About.css';
@@ -56,7 +57,13 @@ export const About: React.FC = () => {
         </div>
 
         <div className="about-profile-grid">
-          <div className="about-photo-col reveal reveal-left delay-1">
+          <motion.div
+            className="about-photo-col"
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="about-photo-card">
               <img
                 src={`${import.meta.env.BASE_URL}my-portrait.png`}
@@ -64,9 +71,15 @@ export const About: React.FC = () => {
                 className="portrait-img"
               />
             </div>
-          </div>
+          </motion.div>
 
-          <div className="about-info-col reveal reveal-right delay-2">
+          <motion.div
+            className="about-info-col"
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
             <h3 className="about-name">
               I&apos;m Aadithya <span className="about-name-accent">R</span>
             </h3>
@@ -92,14 +105,22 @@ export const About: React.FC = () => {
                 Team Everest (2+ Years)
               </span>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="about-stats-grid" ref={statsRef}>
           {STATS.map((s, idx) => {
             const Icon = s.icon;
             return (
-              <div key={idx} className="about-stat-card reveal delay-1">
+              <motion.div
+                key={idx}
+                className="about-stat-card"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+              >
                 <div className="about-stat-icon">
                   <Icon size={20} strokeWidth={2.1} />
                 </div>
@@ -107,7 +128,7 @@ export const About: React.FC = () => {
                   <CountUp target={s.val} suffix={s.suffix} active={statsActive} />
                 </div>
                 <div className="about-stat-lbl">{s.label}</div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
