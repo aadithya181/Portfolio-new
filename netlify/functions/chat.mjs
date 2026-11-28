@@ -95,7 +95,7 @@ export async function handler(event) {
             contents,
             generationConfig: {
               temperature: 0.7,
-              maxOutputTokens: 400,
+              maxOutputTokens: 1024,
             },
           }),
         }
@@ -103,8 +103,14 @@ export async function handler(event) {
 
       const data = await res.json();
       if (res.ok) {
-        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        reply = parts
+          .filter((p) => !p.thought && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('')
+          .trim();
         if (reply) break;
+        lastError = `Empty model text (finishReason: ${data?.candidates?.[0]?.finishReason || 'unknown'})`;
       } else {
         lastStatus = res.status;
         lastError = data?.error?.message || lastError;

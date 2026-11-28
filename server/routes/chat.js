@@ -82,7 +82,7 @@ router.post('/', async (req, res) => {
           config: {
             systemInstruction: SYSTEM_PROMPT,
             temperature: 0.7,
-            maxOutputTokens: 400,
+            maxOutputTokens: 1024,
           },
         });
         reply = response.text?.trim() || '';
