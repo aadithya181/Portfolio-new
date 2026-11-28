@@ -70,19 +70,31 @@ router.post('/', async (req, res) => {
       { role: 'user', parts: [{ text: message.trim() }] },
     ];
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents,
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        temperature: 0.7,
-        maxOutputTokens: 400,
-      },
-    });
+    const models = ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+    let reply = '';
+    let lastError = null;
 
-    const reply = response.text?.trim();
+    for (const model of models) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            systemInstruction: SYSTEM_PROMPT,
+            temperature: 0.7,
+            maxOutputTokens: 400,
+          },
+        });
+        reply = response.text?.trim() || '';
+        if (reply) break;
+      } catch (err) {
+        lastError = err;
+        console.warn(`Model ${model} failed:`, err?.message || err);
+      }
+    }
+
     if (!reply) {
-      return res.status(502).json({ error: 'Empty response from AI model.' });
+      throw lastError || new Error('Empty response from AI model.');
     }
 
     return res.status(200).json({ reply });

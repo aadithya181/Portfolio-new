@@ -115,16 +115,23 @@ export const PortfolioChatbot: React.FC = () => {
         }),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: { reply?: string; error?: string; message?: string } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(`HTTP ${res.status}: Backend returned non-JSON response`);
+      }
+
       if (!res.ok || !data.reply) {
-        throw new Error(data.error || 'Chat request failed');
+        throw new Error(data.message || data.error || `HTTP ${res.status}`);
       }
       botText = data.reply;
-    } catch (err) {
+    } catch (err: any) {
       console.warn('AI chat fallback:', err);
       botText = matched
         ? matched.response
-        : "I can help you explore Aadithya's portfolio! Feel free to ask about his Zoho Creator work, React projects, skills, or download his resume.";
+        : `AI service unavailable (${err?.message || 'connection error'}). Meanwhile, ask me about Aadithya's Zoho Creator work, React projects, skills, or resume!`;
     } finally {
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),

@@ -79,37 +79,43 @@ export async function handler(event) {
       { role: 'user', parts: [{ text: message.trim() }] },
     ];
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 400,
-          },
-        }),
-      }
-    );
+    const models = ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+    let reply = '';
+    let lastError = 'Gemini API request failed.';
+    let lastStatus = 502;
 
-    const data = await res.json();
-    if (!res.ok) {
-      return {
-        statusCode: res.status,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ error: data?.error?.message || 'Gemini API request failed.' }),
-      };
+    for (const model of models) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 400,
+            },
+          }),
+        }
+      );
+
+      const data = await res.json();
+      if (res.ok) {
+        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+        if (reply) break;
+      } else {
+        lastStatus = res.status;
+        lastError = data?.error?.message || lastError;
+      }
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
     if (!reply) {
       return {
-        statusCode: 502,
+        statusCode: lastStatus,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ error: 'Empty response from AI model.' }),
+        body: JSON.stringify({ error: lastError }),
       };
     }
 
