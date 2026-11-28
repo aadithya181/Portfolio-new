@@ -4,11 +4,12 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import contactRouter from './routes/contact.js';
-
-dotenv.config();
+import chatRouter from './routes/chat.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,6 +27,7 @@ app.use((req, res, next) => {
 
 // API Routes
 app.use('/api/contact', contactRouter);
+app.use('/api/chat', chatRouter);
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {

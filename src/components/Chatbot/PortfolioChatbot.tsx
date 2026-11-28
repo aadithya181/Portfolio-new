@@ -81,42 +81,62 @@ export const PortfolioChatbot: React.FC = () => {
     if (isOpen) scrollToBottom();
   }, [messages, isOpen, isTyping]);
 
-  const handleSend = (userText: string) => {
-    if (!userText.trim()) return;
+  const handleSend = async (userText: string) => {
+    const trimmed = userText.trim();
+    if (!trimmed || isTyping) return;
 
     const userMsg: Message = {
       id: Date.now().toString(),
       sender: 'user',
-      text: userText,
+      text: trimmed,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
+    const recentHistory = messages.slice(-8);
     setMessages(prev => [...prev, userMsg]);
     setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const lower = userText.toLowerCase();
-      let matched = BOT_KNOWLEDGE.find(item =>
-        item.keywords.some(kw => lower.includes(kw))
-      );
+    const lower = trimmed.toLowerCase();
+    const matched = BOT_KNOWLEDGE.find(item =>
+      item.keywords.some(kw => lower.includes(kw))
+    );
 
-      let botText = matched
+    let botText = '';
+    let botAction = matched?.action;
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: trimmed,
+          history: recentHistory.map(m => ({ sender: m.sender, text: m.text })),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.reply) {
+        throw new Error(data.error || 'Chat request failed');
+      }
+      botText = data.reply;
+    } catch (err) {
+      console.warn('AI chat fallback:', err);
+      botText = matched
         ? matched.response
         : "I can help you explore Aadithya's portfolio! Feel free to ask about his Zoho Creator work, React projects, skills, or download his resume.";
-      let botAction = matched?.action;
-
+    } finally {
       const botMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: 'bot',
         text: botText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        action: botAction as any,
+        action: botAction as Message['action'],
       };
 
       setMessages(prev => [...prev, botMsg]);
       setIsTyping(false);
-    }, 700);
+    }
   };
 
   const handleActionClick = (action: NonNullable<Message['action']>) => {
