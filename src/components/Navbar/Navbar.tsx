@@ -42,7 +42,8 @@ export const Navbar: React.FC = () => {
         <div className="container nav-inner">
           <a href="#" className="nav-brand" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             <span className="brand-hex">A</span>
-            Aadithya R
+            <span>Aadithya R</span>
+            <span className="brand-online-dot" aria-hidden="true" />
           </a>
 
           <nav className="nav-links">

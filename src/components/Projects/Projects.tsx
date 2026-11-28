@@ -29,10 +29,10 @@ export const Projects: React.FC = () => {
   return (
     <section id="projects" className="section projects-grid-section">
       <div className="container">
-        <div className="reveal">
+        <div className="reveal text-center">
           <span className="s-label">Featured Work</span>
           <h2 className="s-title">Things I've Built</h2>
-          <p className="s-sub">
+          <p className="s-sub" style={{ margin: '0 auto' }}>
             Business applications, workflow systems, and integrations — designed, built, and shipped at Team Everest.
           </p>
         </div>

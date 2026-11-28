@@ -14,11 +14,13 @@
 
 /* Left Info Card */
 .contact-info-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.98);
   border-radius: 24px;
   padding: 1.85rem;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.07);
   margin-bottom: 1.5rem;
 }
 
@@ -93,12 +95,14 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.98);
   border-radius: 18px;
   text-decoration: none;
   color: #0F172A;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.06);
   transition: transform 250ms var(--ease-spring), box-shadow 250ms ease, border-color 250ms ease;
   position: relative;
 }

@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Briefcase, Layers, Code2, Users, MapPin, Mail, Building2 } from 'lucide-react';
 import { personalInfo } from '../../data/portfolioData';
 import './About.css';
 
-interface StatItem { val: number; suffix: string; label: string; sub: string; }
-
-const STATS: StatItem[] = [
-  { val: 2,  suffix: '+', label: 'Years Experience', sub: 'Full-time at Team Everest' },
-  { val: 6,  suffix: '+', label: 'Projects Built',   sub: 'Business apps & workflows' },
-  { val: 4,  suffix: '',  label: 'API Integrations', sub: 'Airtable, WhatsApp & more' },
-  { val: 16, suffix: '+', label: 'Responsibilities', sub: 'End-to-end dev lifecycle' },
+const STATS = [
+  { icon: Briefcase, val: 2, suffix: '+', label: 'Years Experience' },
+  { icon: Layers, val: 6, suffix: '+', label: 'Projects Built' },
+  { icon: Code2, val: 4, suffix: '', label: 'API Integrations' },
+  { icon: Users, val: 16, suffix: '+', label: 'Responsibilities' },
 ];
 
 const CountUp: React.FC<{ target: number; suffix: string; active: boolean }> = ({ target, suffix, active }) => {
@@ -17,8 +16,8 @@ const CountUp: React.FC<{ target: number; suffix: string; active: boolean }> = (
   useEffect(() => {
     if (!active) return;
     let start = 0;
-    const duration = 1400;
-    const steps = 40;
+    const duration = 1200;
+    const steps = 36;
     const step = target / steps;
     const interval = duration / steps;
     const timer = setInterval(() => {
@@ -39,7 +38,7 @@ export const About: React.FC = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setStatsActive(true); },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     if (statsRef.current) observer.observe(statsRef.current);
     return () => observer.disconnect();
@@ -48,16 +47,15 @@ export const About: React.FC = () => {
   return (
     <section id="about" className="section about-section-bg">
       <div className="container">
-        {/* Title matching Screenshot 3 */}
-        <div className="about-title-wrap reveal">
-          <h2 className="about-main-title">
-            <span className="about-icon">👤</span> About <span className="title-purple">Me</span>
-          </h2>
+        <div className="reveal text-center about-header">
+          <span className="s-label">About Me</span>
+          <h2 className="s-title">About Me</h2>
+          <p className="about-sub">
+            Get to know more about me, my work and what drives me.
+          </p>
         </div>
 
-        {/* About Grid matching Screenshot 3 */}
         <div className="about-profile-grid">
-          {/* Left: Photo Card */}
           <div className="about-photo-col reveal reveal-left delay-1">
             <div className="about-photo-card">
               <img
@@ -68,46 +66,50 @@ export const About: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Info Content */}
           <div className="about-info-col reveal reveal-right delay-2">
-            <h3 className="about-name">I'm Aadithya R</h3>
+            <h3 className="about-name">
+              I&apos;m Aadithya <span className="about-name-accent">R</span>
+            </h3>
             <div className="about-role">Web Application Developer</div>
 
             <p className="about-bio">
-              "I am Aadithya, a Web Application Developer and low-code expert based in Chennai, India.
-              I am very passionate about improving my coding skills &amp; developing applications &amp; websites.
-              I build WebApps and workflow tools at Team Everest. Working for myself to improve my skills.
-              Love to build full-stack solutions."
+              I am a Web Application Developer and low-code expert based in Chennai, India.
+              I am passionate about solving problems, building impactful business applications,
+              automating workflows, and supporting education programmes through technology at Team Everest.
             </p>
 
-            <div className="about-details-list">
-              <div className="detail-row">
-                <span className="detail-key">Email :</span>
-                <span className="detail-val text-blue">{personalInfo.email}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-key">Place :</span>
-                <span className="detail-val">Chennai, Tamil Nadu, India - 600114</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-key">Current Org :</span>
-                <span className="detail-val text-purple">Team Everest (2+ Years)</span>
-              </div>
+            <div className="about-pill-chips">
+              <span className="about-chip">
+                <MapPin size={14} strokeWidth={2.2} className="chip-icon-pin" />
+                Chennai, India
+              </span>
+              <a href={`mailto:${personalInfo.email}`} className="about-chip">
+                <Mail size={14} strokeWidth={2.2} className="chip-icon-mail" />
+                {personalInfo.email}
+              </a>
+              <span className="about-chip">
+                <Building2 size={14} strokeWidth={2.2} className="chip-icon-org" />
+                Team Everest (2+ Years)
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Stats Grid with CountUp */}
-        <div className="about-stats reveal delay-3" ref={statsRef} style={{ marginTop: '2.5rem' }}>
-          {STATS.map((s, i: number) => (
-            <div key={i} className="a-stat-card card-animated-border">
-              <div className="a-stat-val">
-                <CountUp target={s.val} suffix={s.suffix} active={statsActive} />
+        <div className="about-stats-grid" ref={statsRef}>
+          {STATS.map((s, idx) => {
+            const Icon = s.icon;
+            return (
+              <div key={idx} className="about-stat-card reveal delay-1">
+                <div className="about-stat-icon">
+                  <Icon size={20} strokeWidth={2.1} />
+                </div>
+                <div className="about-stat-val">
+                  <CountUp target={s.val} suffix={s.suffix} active={statsActive} />
+                </div>
+                <div className="about-stat-lbl">{s.label}</div>
               </div>
-              <div className="a-stat-label">{s.label}</div>
-              <div className="a-stat-sub">{s.sub}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

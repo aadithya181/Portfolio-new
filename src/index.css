@@ -72,12 +72,13 @@ html, body, #root, .app {
 
 body {
   font-family: var(--font);
-  background: var(--bg);
+  background: #F5F8FF;
   color: var(--text-1);
   line-height: 1.6;
-  background-image: var(--g-bg);
-  background-size: 400% 400%;
-  animation: bg-shift 20s ease infinite;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(191, 219, 254, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 88% 30%, rgba(221, 214, 254, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #F5F8FF 0%, #EFF5FF 50%, #F8FAFF 100%);
 }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
@@ -90,24 +91,30 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
 
 /* ── Layout ── */
 .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
-.section { padding: 3.5rem 0; position: relative; }
-.section-alt { background: rgba(255,255,255,0.55); backdrop-filter: blur(8px); }
+.section { padding: 4.75rem 0; position: relative; }
+.section-alt {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(191, 219, 254, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(221, 214, 254, 0.32) 0%, transparent 45%),
+    rgba(248, 250, 255, 0.72);
+}
 
 /* ── Section Labels ── */
 .s-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.85rem;
-  background: rgba(27,94,247,0.08);
-  color: var(--blue);
-  border: 1px solid rgba(27,94,247,0.2);
+  gap: 0.45rem;
+  padding: 0.36rem 0.95rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1D4ED8;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
   border-radius: var(--r-full);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.6rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
 }
 
 .s-title {
